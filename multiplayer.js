@@ -8,66 +8,76 @@ const showPanel = (id) => panels.forEach((panelId) => { $(panelId).hidden = pane
 const connectionStatus = $("mpConnectionStatus");
 const MAX_QUESTIONS = 27;
 const QUESTION_TIME = 20;
-// Multiplayer Background Music
-// Multiplayer Background Music
+// Multiplayer background music.
+// Browsers may block autoplay until the player clicks the music button.
 const mpMusic = document.getElementById("mpBackgroundMusic");
 const musicVolume = document.getElementById("mpMusicVolume");
-
 let mpMusicEnabled = true;
 
 function updateMpMusicButtons() {
-    document.querySelectorAll(".mp-music-button").forEach((button) => {
-        button.textContent = mpMusicEnabled
-            ? "🔊 Music On"
-            : "🔇 Music Off";
-    });
+  const isPlaying = Boolean(mpMusic && !mpMusic.paused && !mpMusic.ended);
+  document.querySelectorAll(".mp-music-button").forEach((button) => {
+    button.textContent = isPlaying ? "🔊 Music On" : "▶ Play Music";
+    button.setAttribute("aria-pressed", String(isPlaying));
+  });
 }
 
 function startMpMusic() {
-    if (!mpMusic || !mpMusicEnabled) return;
+  if (!mpMusic || !mpMusicEnabled) return;
+  if (musicVolume) mpMusic.volume = Number(musicVolume.value);
+  else mpMusic.volume = 0.50;
 
-    mpMusic.volume = musicVolume
-        ? Number(musicVolume.value)
-        : 0.35;
-
-    mpMusic.play().catch((error) => {
-        mpMusicEnabled = false;
-        updateMpMusicButtons();
-        console.log("Playback blocked. Click Music On to start.", error);
+  const playback = mpMusic.play();
+  if (playback && typeof playback.catch === "function") {
+    playback.then(updateMpMusicButtons).catch((error) => {
+      // Expected when the browser blocks autoplay. The user can start it
+      // with the visible Play Music button, which is a permitted gesture.
+      updateMpMusicButtons();
+      console.info("Music autoplay was blocked; use the Play Music button.", error);
     });
+  }
 }
 
 function stopMpMusic() {
-    if (!mpMusic) return;
-
-    mpMusic.pause();
-    mpMusic.currentTime = 0;
+  if (!mpMusic) return;
+  mpMusic.pause();
+  mpMusic.currentTime = 0;
+  updateMpMusicButtons();
 }
 
 function toggleMpMusic() {
-    if (!mpMusic) return;
-
-    if (mpMusicEnabled) {
-        mpMusicEnabled = false;
-        mpMusic.pause();
-    } else {
-        mpMusicEnabled = true;
-        startMpMusic();
-    }
-
+  if (!mpMusic) return;
+  if (mpMusic.paused) {
+    mpMusicEnabled = true;
+    startMpMusic();
+  } else {
+    mpMusicEnabled = false;
+    mpMusic.pause();
     updateMpMusicButtons();
+  }
 }
 
 document.querySelectorAll(".mp-music-button").forEach((button) => {
-    button.addEventListener("click", toggleMpMusic);
+  button.addEventListener("click", toggleMpMusic);
 });
 
 if (musicVolume) {
-    musicVolume.addEventListener("input", () => {
-        if (mpMusic) {
-            mpMusic.volume = Number(musicVolume.value);
-        }
+  musicVolume.addEventListener("input", () => {
+    if (mpMusic) mpMusic.volume = Number(musicVolume.value);
+  });
+}
+
+if (mpMusic) {
+  mpMusic.addEventListener("play", updateMpMusicButtons);
+  mpMusic.addEventListener("pause", updateMpMusicButtons);
+  mpMusic.addEventListener("ended", updateMpMusicButtons);
+  mpMusic.addEventListener("error", () => {
+    console.error("Could not load multiplayer background music:", mpMusic.error);
+    document.querySelectorAll(".mp-music-button").forEach((button) => {
+      button.textContent = "Music unavailable";
     });
+  });
+  updateMpMusicButtons();
 }
 const STREAK_BONUS = 5;
 let peer = null;
