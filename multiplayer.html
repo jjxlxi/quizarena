@@ -75,6 +75,19 @@
     </section>
 
     <section id="adminGame" class="panel" hidden>
+      <div class="mp-music-control">
+    <button id="adminMusicToggle" type="button">
+        🔊 Music On
+    </button>
+
+    <label for="mpMusicVolume">Volume</label>
+    <input id="mpMusicVolume"
+           type="range"
+           min="0"
+           max="1"
+           step="0.05"
+           value="0.35">
+</div>
       <div class="mp-topline"><p id="adminProgress">Question 1</p><p>Time left: <strong id="adminTimer">20</strong>s</p></div>
       <h2 id="adminQuestion">Question</h2>
       <p id="adminAnswerCount" class="status-message">0 players answered</p>
@@ -98,6 +111,9 @@
     </section>
 
     <section id="playerGame" class="panel" hidden>
+      <button id="playerMusicToggle" type="button">
+    🔊 Music On
+  </button>
       <div class="mp-topline"><p id="playerProgress">Question 1</p><p>Time left: <strong id="playerTimer">20</strong>s</p></div>
       <h2 id="playerQuestion">Question</h2>
       <div id="playerAnswers" class="answers-grid"></div>
@@ -117,5 +133,11 @@
     </section>
   </main>
   <footer class="site-footer"><p>Made for curious minds ✨</p></footer>
+
+<audio id="mpBackgroundMusic"
+       src="assets/quizarenabgm.mp3"
+       preload="auto"
+       loop>
+</audio>
 </body>
 </html>

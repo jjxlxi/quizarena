@@ -8,6 +8,60 @@ const showPanel = (id) => panels.forEach((panelId) => { $(panelId).hidden = pane
 const connectionStatus = $("mpConnectionStatus");
 const MAX_QUESTIONS = 27;
 const QUESTION_TIME = 20;
+// Multiplayer Background Music
+const mpMusic = document.getElementById("mpBackgroundMusic");
+
+let mpMusicEnabled = true;
+
+function startMpMusic() {
+    if (!mpMusic || !mpMusicEnabled) return;
+
+    const volume = document.getElementById("mpMusicVolume");
+    if (volume) {
+        mpMusic.volume = Number(volume.value);
+    }
+
+    mpMusic.play().catch(() => {
+        console.log("Click Music On to start playback.");
+    });
+}
+
+function stopMpMusic() {
+    if (!mpMusic) return;
+
+    mpMusic.pause();
+    mpMusic.currentTime = 0;
+}
+
+function toggleMpMusic() {
+    mpMusicEnabled = !mpMusicEnabled;
+
+    if (mpMusicEnabled) {
+        startMpMusic();
+    } else {
+        mpMusic.pause();
+    }
+
+    document.querySelectorAll(".mp-music-button").forEach(button => {
+        button.textContent = mpMusicEnabled
+            ? "🔊 Music On"
+            : "🔇 Music Off";
+    });
+}
+
+document.querySelectorAll(".mp-music-button").forEach(button => {
+    button.addEventListener("click", toggleMpMusic);
+});
+
+const musicVolume = document.getElementById("mpMusicVolume");
+
+if (musicVolume) {
+    musicVolume.addEventListener("input", () => {
+        if (mpMusic) {
+            mpMusic.volume = Number(musicVolume.value);
+        }
+    });
+}
 const STREAK_BONUS = 5;
 let peer = null;
 let hostPeerId = "";
@@ -265,7 +319,9 @@ function handlePlayerMessage(data) {
       if (button.textContent === data.correctAnswer) button.classList.add("correct");
     });
   } else if (data.type === "leaderboard") {
-    if (playerTimer) clearInterval(playerTimer);
+  stopMpMusic();
+
+  if (playerTimer) clearInterval(playerTimer);
     if (window.QAStore && QAStore.current()) {
       const mine = data.results.find(r => r.name.toLowerCase() === localPlayerName.toLowerCase());
       if (mine) QAStore.record({ score: mine.score, accuracy: mine.accuracy, mode: "Multiplayer" });
@@ -285,6 +341,8 @@ function handlePlayerMessage(data) {
 }
 
 function showPlayerQuestion(data) {
+  startMpMusic();
+
   if (playerTimer) clearInterval(playerTimer);
   localAnswered = false;
   showPanel("playerGame");
@@ -335,6 +393,7 @@ async function startHostedQuiz() {
     currentIndex = 0;
     gameRunning = true;
     showPanel("adminGame");
+    startMpMusic();
     beginHostQuestion();
   } catch (error) {
     setStatus("adminRoomStatus", error.message || "Could not load questions.");
@@ -419,6 +478,8 @@ function endHostQuestion() {
 
 function finishHostedQuiz() {
   gameRunning = false;
+  stopMpMusic();
+
   if (hostTimer) clearInterval(hostTimer);
   hostTimer = null;
   const results = [...players.values()].map((p) => ({
