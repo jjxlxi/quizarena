@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111633"><title>Player Profile | Quiz Arena</title><link rel="stylesheet" href="style.css"><script src="storage.js" defer></script><script src="guard.js" defer></script><script src="profile.js" defer></script>  <script src="navigation.js" defer></script>
+</head><body>
+  <div class="space-extras" aria-hidden="true">
+    <span class="float-icon astronaut">👨‍🚀</span>
+    <span class="float-icon rocket">🚀</span>
+    <span class="float-icon ufo">🛸</span>
+    <span class="float-icon planet planet-one">🪐</span>
+    <span class="float-icon octopus">🐙</span>
+    <span class="float-icon alien">👾</span>
+    <span class="float-icon satellite">🛰️</span>
+    <span class="float-icon comet">☄️</span>
+    <span class="float-icon star star-one">⭐</span>
+    <span class="float-icon star star-two">✨</span>
+    <span class="float-icon sparkle">✦</span>
+  </div>
+<header class="site-header">
+  <a class="top-logout" href="login.html" data-top-logout><span aria-hidden="true">↪</span> Logout</a><p class="eyebrow">YOUR KNOWLEDGE, YOUR UNIVERSE</p><h1>Quiz Arena</h1><p class="header-subtitle">Player Profile</p></header><main class="app-container"><nav class="qa-nav" aria-label="Main navigation">
+  <a href="dashboard.html" data-page="dashboard.html">Dashboard</a>
+  <a href="index.html" data-page="index.html">Single Player</a>
+  <a href="multiplayer.html" data-page="multiplayer.html">Multiplayer</a>
+  <a href="profile.html" data-page="profile.html">Profile</a>
+  <a href="leaderboard.html" data-page="leaderboard.html">Leaderboard</a>
+  <a href="achievements.html" data-page="achievements.html">Achievements</a>
+</nav><section class="qa-card"><div class="profile-avatar-preview">
+  <img id="avatar" class="qa-avatar-image" src="avatars/avatar-cat.png" alt="Selected player avatar">
+</div><h2 id="name" style="text-align:center"></h2><p id="stats" style="text-align:center"></p><p id="bioView" class="qa-muted" style="text-align:center"></p><p id="achievementView" class="qa-muted" style="text-align:center"></p><form id="profileForm" class="qa-form"><label>Display Name<input id="displayName" maxlength="18"></label><label>Choose Your Space Character</label>
+<div id="avatarChoices" class="avatar-grid" role="radiogroup" aria-label="Choose your avatar">
+  <button class="avatar-choice" type="button" data-avatar="avatars/avatar-cat.png" aria-label="Orange astronaut cat"><img src="avatars/avatar-cat.png" alt=""><span>Space Cat</span></button>
+  <button class="avatar-choice" type="button" data-avatar="avatars/avatar-duck.png" aria-label="Astronaut duck"><img src="avatars/avatar-duck.png" alt=""><span>Space Duck</span></button>
+  <button class="avatar-choice" type="button" data-avatar="avatars/avatar-bunny.png" aria-label="Astronaut bunny"><img src="avatars/avatar-bunny.png" alt=""><span>Moon Bunny</span></button>
+  <button class="avatar-choice" type="button" data-avatar="avatars/avatar-panda.png" aria-label="Astronaut panda"><img src="avatars/avatar-panda.png" alt=""><span>Cosmic Panda</span></button>
+  <button class="avatar-choice" type="button" data-avatar="avatars/avatar-penguin.png" aria-label="Astronaut penguin"><img src="avatars/avatar-penguin.png" alt=""><span>Space Penguin</span></button>
+  <button class="avatar-choice" type="button" data-avatar="avatars/avatar-frog.png" aria-label="Astronaut frog"><img src="avatars/avatar-frog.png" alt=""><span>Galaxy Frog</span></button>
+  <button class="avatar-choice" type="button" data-avatar="avatars/avatar-bear.png" aria-label="Astronaut bear"><img src="avatars/avatar-bear.png" alt=""><span>Cosmic Bear</span></button>
+  <button class="avatar-choice" type="button" data-avatar="avatars/avatar-fox.png" aria-label="Astronaut fox"><img src="avatars/avatar-fox.png" alt=""><span>Rocket Fox</span></button>
+  <button class="avatar-choice" type="button" data-avatar="avatars/avatar-black-cat.png" aria-label="Black astronaut cat"><img src="avatars/avatar-black-cat.png" alt=""><span>Shadow Cat</span></button>
+  <button class="avatar-choice" type="button" data-avatar="avatars/avatar-alien.png" aria-label="Green astronaut alien"><img src="avatars/avatar-alien.png" alt=""><span>Little Alien</span></button>
+</div><label>Bio<input id="bio" maxlength="100" placeholder="Tell players about yourself"></label><button class="primary-button" type="submit">Save Profile</button></form><p id="status" class="qa-status"></p></section></main><footer class="site-footer"><p>Made for curious minds ✨</p></footer></body></html>

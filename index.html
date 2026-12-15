@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111633">
+  <title>Quiz Arena</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="storage.js" defer></script>
+  <script src="guard.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="progress.js" defer></script>
+  <script src="navigation.js" defer></script>
+</head>
+<body>
+
+  
+  <div class="space-extras" aria-hidden="true">
+    <span class="float-icon astronaut">👨‍🚀</span>
+    <span class="float-icon rocket">🚀</span>
+    <span class="float-icon ufo">🛸</span>
+    <span class="float-icon planet planet-one">🪐</span>
+    <span class="float-icon planet planet-two">🌎</span>
+    <span class="float-icon planet planet-three">🪐</span>
+    <span class="float-icon octopus">🐙</span>
+    <span class="float-icon alien">👾</span>
+    <span class="float-icon satellite">🛰️</span>
+    <span class="float-icon comet">☄️</span>
+    <span class="float-icon moon">🌙</span>
+    <span class="float-icon star star-one">⭐</span>
+    <span class="float-icon star star-two">✨</span>
+    <span class="float-icon star star-three">💫</span>
+    <span class="float-icon crystal">💎</span>
+    <span class="float-icon sparkle">✦</span>
+    <span class="float-icon sparkle sparkle-two">✧</span>
+    <span class="float-icon heart">💜</span>
+  </div>
+
+  
+  <header class="site-header">
+  <a class="top-logout" href="login.html" data-top-logout><span aria-hidden="true">↪</span> Logout</a>
+    <p class="eyebrow">YOUR KNOWLEDGE, YOUR UNIVERSE</p>
+    <h1>Quiz Arena</h1>
+    <p class="header-subtitle">
+      Test your knowledge. Build your streak!
+    </p>
+  </header>
+
+  <main class="app-container">
+    <nav class="qa-nav" aria-label="Main navigation">
+  <a href="dashboard.html" data-page="dashboard.html">Dashboard</a>
+  <a href="index.html" data-page="index.html">Single Player</a>
+  <a href="multiplayer.html" data-page="multiplayer.html">Multiplayer</a>
+  <a href="profile.html" data-page="profile.html">Profile</a>
+  <a href="leaderboard.html" data-page="leaderboard.html">Leaderboard</a>
+  <a href="achievements.html" data-page="achievements.html">Achievements</a>
+</nav>
+
+    
+    <section id="setup" class="panel setup-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Game Setup</h2>
+          <p class="panel-subtitle">Prepare for your next challenge</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option value="">Loading categories...</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty" name="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="questionCount">
+          Number of Questions (1–27)
+        </label>
+        <input
+          id="questionCount"
+          name="questionCount"
+          type="number"
+          min="1"
+          max="27"
+          step="1"
+          value="10"
+          required
+        >
+      </div>
+
+      <button id="startBtn" class="primary-button" type="button">
+        Start Quiz
+      </button>
+
+      <p id="message" class="status-message"
+         role="status" aria-live="polite"></p>
+    </section>
+
+    
+    <section id="quiz" class="panel quiz-panel" hidden>
+      <div class="quiz-topline">
+        <p id="progress" class="progress-label">
+          Question 1 of 10
+        </p>
+
+        <p class="timer-stat">
+          ⏱️ Time left: <span id="timer">20</span>
+        </p>
+      </div>
+
+      <div class="quiz-stats">
+        <p class="stat-chip">
+          ⭐ Score: <span id="score">0</span>
+        </p>
+
+        <p class="stat-chip">
+          🔥 Streak: <span id="streak">0</span>
+        </p>
+      </div>
+
+      <h2 id="question">Question appears here</h2>
+
+      <div id="answers" class="answers-grid"></div>
+
+      <p id="feedback" class="feedback-message"
+         role="status" aria-live="polite"></p>
+
+      <button id="nextBtn" class="primary-button next-button"
+              type="button" hidden disabled>
+        Next Question →
+      </button>
+    </section>
+
+    
+    <section id="results" class="panel results-panel" hidden>
+
+      <div id="scoreSummary" class="score-summary">
+
+        <h2 id="resultsHeading">Your Quiz Results</h2>
+
+        <div class="results-layout">
+
+          <div class="results-left">
+
+            <div class="answer-stats">
+
+              <div class="answer-stat correct-stat">
+                <p>Correct Answers</p>
+                <h3 id="correctAnswers">0</h3>
+              </div>
+
+              <div class="answer-stat wrong-stat">
+                <p>Wrong Answers</p>
+                <h3 id="wrongAnswers">0</h3>
+              </div>
+
+            </div>
+
+            <div class="score-breakdown">
+
+              <div class="score-row">
+                <span>Base Score</span>
+                <strong id="baseScore">0 pts</strong>
+              </div>
+
+              <div class="score-row">
+                <span>29% Bonus</span>
+                <strong id="bonusScore">+0.0 pts</strong>
+              </div>
+
+              <div class="final-score-row">
+                <span>Final Score</span>
+                <strong id="finalScoreValue">0 pts</strong>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="accuracy-section">
+
+            <div
+              class="accuracy-circle"
+              id="accuracyCircle"
+              role="img"
+              aria-label="Quiz accuracy: 0%"
+            >
+              <div class="accuracy-inner">
+                <strong id="accuracyPercent">0%</strong>
+                <span>Accuracy</span>
+              </div>
+            </div>
+
+            <p class="overall-accuracy">Overall Accuracy</p>
+
+          </div>
+        </div>
+      </div>
+
+      <p id="finalScore" class="result-text">
+        Final Score: 0 points
+      </p>
+
+      <p id="accuracy" class="result-text">
+        Accuracy: 0%
+      </p>
+
+      
+      <div class="review-section">
+        <h3>Review Missed Questions</h3>
+        <ul id="reviewList"></ul>
+      </div>
+
+      <button id="newGameBtn" class="primary-button" type="button">
+         New Game
+      </button>
+
+    </section>
+
+    
+    <section class="panel network-panel" hidden aria-hidden="true">
+      <div class="panel-heading">
+        <div>
+          <h2>Network Inspector</h2>
+          <p class="panel-subtitle">API request activity</p>
+        </div>
+      </div>
+
+      <p id="networkState" class="network-state">
+        No requests yet.
+      </p>
+
+      <ul id="inspector" class="inspector-list"></ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Made for curious minds ✨</p>
+  </footer>
+
+
+</body>
+</html>
