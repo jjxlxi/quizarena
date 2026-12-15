@@ -4,15 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111633">
+
   <title>Quiz Arena | Online Multiplayer</title>
+
   <link rel="stylesheet" href="style.css">
+
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
-  <script src="storage.js" defer></script><script src="guard.js" defer></script>
+  <script src="storage.js" defer></script>
+  <script src="guard.js" defer></script>
   <script src="api.js" defer></script>
   <script src="multiplayer.js" defer></script>
   <script src="navigation.js" defer></script>
 </head>
+
 <body>
+
   <div class="space-extras" aria-hidden="true">
     <span class="float-icon astronaut">👨‍🚀</span>
     <span class="float-icon rocket">🚀</span>
@@ -28,116 +34,251 @@
   </div>
 
   <header class="site-header">
-  <a class="top-logout" href="login.html" data-top-logout><span aria-hidden="true">↪</span> Logout</a>
+    <a class="top-logout" href="login.html" data-top-logout>
+      <span aria-hidden="true">↪</span> Logout
+    </a>
+
     <p class="eyebrow">PLAY TOGETHER, RISE TO THE TOP</p>
     <h1>Quiz Arena</h1>
     <p class="header-subtitle">Online Multiplayer Arena</p>
   </header>
 
   <main class="app-container multiplayer-container">
+
     <nav class="qa-nav" aria-label="Main navigation">
-  <a href="dashboard.html" data-page="dashboard.html">Dashboard</a>
-  <a href="index.html" data-page="index.html">Single Player</a>
-  <a href="multiplayer.html" data-page="multiplayer.html">Multiplayer</a>
-  <a href="profile.html" data-page="profile.html">Profile</a>
-  <a href="leaderboard.html" data-page="leaderboard.html">Leaderboard</a>
-  <a href="achievements.html" data-page="achievements.html">Achievements</a>
-</nav>
+      <a href="dashboard.html" data-page="dashboard.html">Dashboard</a>
+      <a href="index.html" data-page="index.html">Single Player</a>
+      <a href="multiplayer.html" data-page="multiplayer.html">Multiplayer</a>
+      <a href="profile.html" data-page="profile.html">Profile</a>
+      <a href="leaderboard.html" data-page="leaderboard.html">Leaderboard</a>
+      <a href="achievements.html" data-page="achievements.html">Achievements</a>
+    </nav>
+
     <section id="modePanel" class="panel">
       <h2>Choose Your Role</h2>
       <p class="panel-subtitle">Create a room or join an existing game.</p>
+
       <div class="mp-actions">
-        <button id="adminModeBtn" class="primary-button" type="button">👑 Administrator</button>
-        <button id="playerModeBtn" class="primary-button" type="button">🎮 Join as Player</button>
+        <button id="adminModeBtn" class="primary-button" type="button">
+          👑 Administrator
+        </button>
+
+        <button id="playerModeBtn" class="primary-button" type="button">
+          🎮 Join as Player
+        </button>
       </div>
+
       <a class="mp-back-link" href="index.html">← Back to Solo Quiz</a>
     </section>
 
     <section id="adminSetup" class="panel" hidden>
       <h2>Administrator Setup</h2>
-      <div class="form-group"><label for="mpCategory">Category</label><select id="mpCategory"><option value="">Loading categories...</option></select></div>
-      <div class="form-group"><label for="mpDifficulty">Difficulty</label><select id="mpDifficulty"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div>
-      <div class="form-group"><label for="mpCount">Number of Questions (1–27)</label><input id="mpCount" type="number" min="1" max="27" value="10"></div>
-      <button id="createRoomBtn" class="primary-button" type="button">Create Game Room</button>
+
+      <div class="form-group">
+        <label for="mpCategory">Category</label>
+        <select id="mpCategory">
+          <option value="">Loading categories...</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="mpDifficulty">Difficulty</label>
+        <select id="mpDifficulty">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="mpCount">Number of Questions (1–27)</label>
+        <input id="mpCount" type="number" min="1" max="27" value="10">
+      </div>
+
+      <button id="createRoomBtn" class="primary-button" type="button">
+        Create Game Room
+      </button>
+
       <p id="adminSetupStatus" class="status-message" role="status"></p>
-      <button class="mp-secondary backModeBtn" type="button">← Back</button>
+
+      <button class="mp-secondary backModeBtn" type="button">
+        ← Back
+      </button>
     </section>
 
     <section id="adminRoom" class="panel" hidden>
       <h2>Waiting Room</h2>
+
       <p>Share this room code with the players:</p>
+
       <div id="roomCodeDisplay" class="room-code">------</div>
-      <p id="adminRoomStatus" class="status-message" role="status">Waiting for players...</p>
+
+      <p id="adminRoomStatus" class="status-message" role="status">
+        Waiting for players...
+      </p>
+
       <h3>Players Joined</h3>
       <ul id="adminPlayerList" class="mp-player-list"></ul>
-      <button id="adminStartBtn" class="primary-button" type="button" disabled>Start Quiz</button>
-      <p class="mp-small-note">At least one player must join before the quiz can start. Keep this admin tab open for the entire game.</p>
+
+      <button id="adminStartBtn" class="primary-button" type="button" disabled>
+        Start Quiz
+      </button>
+
+      <p class="mp-small-note">
+        At least one player must join before the quiz can start.
+        Keep this admin tab open for the entire game.
+      </p>
     </section>
 
     <section id="adminGame" class="panel" hidden>
-      <div class="mp-music-control">
-    <button id="adminMusicToggle" type="button">
-        🔊 Music On
-    </button>
 
-    <label for="mpMusicVolume">Volume</label>
-    <input id="mpMusicVolume"
-           type="range"
-           min="0"
-           max="1"
-           step="0.05"
-           value="0.35">
-</div>
-      <div class="mp-topline"><p id="adminProgress">Question 1</p><p>Time left: <strong id="adminTimer">20</strong>s</p></div>
+      <div class="mp-music-control">
+        <button
+          id="adminMusicToggle"
+          class="mp-music-button"
+          type="button"
+        >
+          🔊 Music On
+        </button>
+
+        <label for="mpMusicVolume">Volume</label>
+
+        <input
+          id="mpMusicVolume"
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.35"
+        >
+      </div>
+
+      <div class="mp-topline">
+        <p id="adminProgress">Question 1</p>
+        <p>Time left: <strong id="adminTimer">20</strong>s</p>
+      </div>
+
       <h2 id="adminQuestion">Question</h2>
-      <p id="adminAnswerCount" class="status-message">0 players answered</p>
+
+      <p id="adminAnswerCount" class="status-message">
+        0 players answered
+      </p>
+
       <ul id="adminLivePlayers" class="mp-player-list"></ul>
     </section>
 
     <section id="playerJoin" class="panel" hidden>
       <h2>Join a Quiz Room</h2>
-      <div class="form-group"><label for="playerName">Your Player Name</label><input id="playerName" type="text" maxlength="18" placeholder="Enter your name" autocomplete="nickname"></div>
-      <div class="form-group"><label for="joinRoomCode">Room Code</label><input id="joinRoomCode" type="text" maxlength="6" placeholder="Example: A7K2Q9" autocomplete="off"></div>
-      <button id="joinRoomBtn" class="primary-button" type="button">Join Game</button>
+
+      <div class="form-group">
+        <label for="playerName">Your Player Name</label>
+        <input
+          id="playerName"
+          type="text"
+          maxlength="18"
+          placeholder="Enter your name"
+          autocomplete="nickname"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="joinRoomCode">Room Code</label>
+        <input
+          id="joinRoomCode"
+          type="text"
+          maxlength="6"
+          placeholder="Example: A7K2Q9"
+          autocomplete="off"
+        >
+      </div>
+
+      <button id="joinRoomBtn" class="primary-button" type="button">
+        Join Game
+      </button>
+
       <p id="playerJoinStatus" class="status-message" role="status"></p>
-      <button class="mp-secondary backModeBtn" type="button">← Back</button>
+
+      <button class="mp-secondary backModeBtn" type="button">
+        ← Back
+      </button>
     </section>
 
     <section id="playerWait" class="panel" hidden>
       <h2>You're in the Waiting Room!</h2>
+
       <p id="playerWelcome" class="status-message"></p>
       <p>Wait for the administrator to start the quiz.</p>
+
       <div class="mp-wait-icon">🚀</div>
     </section>
 
     <section id="playerGame" class="panel" hidden>
-      <button id="playerMusicToggle" type="button">
-    🔊 Music On
-  </button>
-      <div class="mp-topline"><p id="playerProgress">Question 1</p><p>Time left: <strong id="playerTimer">20</strong>s</p></div>
+
+      <button
+        id="playerMusicToggle"
+        class="mp-music-button"
+        type="button"
+      >
+        🔊 Music On
+      </button>
+
+      <div class="mp-topline">
+        <p id="playerProgress">Question 1</p>
+        <p>Time left: <strong id="playerTimer">20</strong>s</p>
+      </div>
+
       <h2 id="playerQuestion">Question</h2>
+
       <div id="playerAnswers" class="answers-grid"></div>
+
       <p id="playerFeedback" class="status-message" role="status"></p>
     </section>
 
     <section id="leaderboardPanel" class="panel" hidden>
       <h2>🏆 Final Leaderboard</h2>
+
       <p id="playerFinalMessage" class="status-message"></p>
-      <div class="mp-table-wrap"><table class="mp-table"><thead><tr><th>Rank</th><th>Player</th><th>Score</th><th>Correct</th><th>Accuracy</th></tr></thead><tbody id="leaderboardBody"></tbody></table></div>
-      <a class="primary-button mp-home-button" href="multiplayer.html">Back to Multiplayer Home</a>
+
+      <div class="mp-table-wrap">
+        <table class="mp-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Player</th>
+              <th>Score</th>
+              <th>Correct</th>
+              <th>Accuracy</th>
+            </tr>
+          </thead>
+
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+
+      <a class="primary-button mp-home-button" href="multiplayer.html">
+        Back to Multiplayer Home
+      </a>
     </section>
 
     <section class="panel network-panel">
       <h2>Connection Status</h2>
-      <p id="mpConnectionStatus" class="network-state">Not connected.</p>
+      <p id="mpConnectionStatus" class="network-state">
+        Not connected.
+      </p>
     </section>
-  </main>
-  <footer class="site-footer"><p>Made for curious minds ✨</p></footer>
 
-<audio id="mpBackgroundMusic"
-       src="assets/quizarenabgm.mp3"
-       preload="auto"
-       loop>
-</audio>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made for curious minds ✨</p>
+  </footer>
+
+  <audio
+    id="mpBackgroundMusic"
+    src="assets/quizarenabgm.mp3"
+    preload="auto"
+    loop
+  ></audio>
+
 </body>
 </html>

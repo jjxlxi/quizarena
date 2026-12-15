@@ -9,20 +9,31 @@ const connectionStatus = $("mpConnectionStatus");
 const MAX_QUESTIONS = 27;
 const QUESTION_TIME = 20;
 // Multiplayer Background Music
+// Multiplayer Background Music
 const mpMusic = document.getElementById("mpBackgroundMusic");
+const musicVolume = document.getElementById("mpMusicVolume");
 
 let mpMusicEnabled = true;
+
+function updateMpMusicButtons() {
+    document.querySelectorAll(".mp-music-button").forEach((button) => {
+        button.textContent = mpMusicEnabled
+            ? "🔊 Music On"
+            : "🔇 Music Off";
+    });
+}
 
 function startMpMusic() {
     if (!mpMusic || !mpMusicEnabled) return;
 
-    const volume = document.getElementById("mpMusicVolume");
-    if (volume) {
-        mpMusic.volume = Number(volume.value);
-    }
+    mpMusic.volume = musicVolume
+        ? Number(musicVolume.value)
+        : 0.35;
 
-    mpMusic.play().catch(() => {
-        console.log("Click Music On to start playback.");
+    mpMusic.play().catch((error) => {
+        mpMusicEnabled = false;
+        updateMpMusicButtons();
+        console.log("Playback blocked. Click Music On to start.", error);
     });
 }
 
@@ -34,26 +45,22 @@ function stopMpMusic() {
 }
 
 function toggleMpMusic() {
-    mpMusicEnabled = !mpMusicEnabled;
+    if (!mpMusic) return;
 
     if (mpMusicEnabled) {
-        startMpMusic();
-    } else {
+        mpMusicEnabled = false;
         mpMusic.pause();
+    } else {
+        mpMusicEnabled = true;
+        startMpMusic();
     }
 
-    document.querySelectorAll(".mp-music-button").forEach(button => {
-        button.textContent = mpMusicEnabled
-            ? "🔊 Music On"
-            : "🔇 Music Off";
-    });
+    updateMpMusicButtons();
 }
 
-document.querySelectorAll(".mp-music-button").forEach(button => {
+document.querySelectorAll(".mp-music-button").forEach((button) => {
     button.addEventListener("click", toggleMpMusic);
 });
-
-const musicVolume = document.getElementById("mpMusicVolume");
 
 if (musicVolume) {
     musicVolume.addEventListener("input", () => {
@@ -479,7 +486,6 @@ function endHostQuestion() {
 function finishHostedQuiz() {
   gameRunning = false;
   stopMpMusic();
-
   if (hostTimer) clearInterval(hostTimer);
   hostTimer = null;
   const results = [...players.values()].map((p) => ({
